@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Nhật kí những ngày thích em</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime&family=Dancing+Script:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #F3EBDD;
+      --ink-brown: #604638;
+      --ink-soft: #856857;
+      --dusty-pink: #D9B8B0;
+      --dried-green: #A5A58B;
+      --paper-ivory: #FFFDF8;
+      --paper-alt: #FBF6EC;
+      --paper-shadow: rgba(96, 70, 56, 0.18);
+      --cover-leather: #5A3D2E;
+      --cover-dark: #432C20;
+      --gold-foil: #E5CFA8;
+      --font-title: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lora', Georgia, serif;
+      --font-hand: 'Dancing Script', cursive;
+      --font-note: 'Patrick Hand', cursive;
+      --font-type: 'Courier Prime', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(rgba(96, 70, 56, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(96, 70, 56, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--ink-brown);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* ==================== TOP BAR ==================== */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 120;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      max-width: calc(100vw - 28px);
+    }
+
+    .track-badge {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      background: rgba(255, 253, 248, 0.92);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 70, 56, 0.16);
+      box-shadow: 0 4px 12px var(--paper-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid rgba(96, 70, 56, 0.24);
+      color: var(--ink-brown);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--paper-shadow);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.22s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--paper-ivory);
+      transform: translateY(-1px);
+      border-color: var(--ink-brown);
+    }
+
+    .pill-btn.active {
+      background: var(--ink-brown);
+      color: var(--paper-ivory);
+    }
+
+    .pill-btn.primary {
+      background: var(--ink-brown);
+      color: var(--paper-ivory);
+      border-color: var(--ink-brown);
+    }
+
+    .pill-btn.danger {
+      color: #8E3B35;
+      border-color: rgba(142, 59, 53, 0.35);
+    }
+
+    .ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ==================== MINI NAV ==================== */
+    .mini-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: rgba(255, 253, 248, 0.95);
+      border: 1px solid rgba(96, 70, 56, 0.2);
+      border-radius: 999px;
+      padding: 6px 10px;
+      display: flex;
+      gap: 4px;
+      box-shadow: 0 8px 28px rgba(96, 70, 56, 0.2);
+      max-width: 96vw;
+      overflow-x: auto;
+      transition: all 0.3s ease;
+    }
+
+    .mini-nav.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(20px);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover { color: var(--ink-brown); background: rgba(217, 184, 176, 0.26); }
+    .nav-btn.active { background: var(--ink-brown); color: var(--paper-ivory); }
+
+    /* ==================== SECTIONS ==================== */
+    .section {
+      display: none;
+      min-height: 100vh;
+      padding: 78px 18px 100px;
+      max-width: 1120px;
+      margin: 0 auto;
+      animation: fadePaper 0.45s ease forwards;
+    }
+
+    .section.active { display: block; }
+
+    @keyframes fadePaper {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-title);
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      font-weight: 600;
+      color: var(--ink-brown);
+    }
+
+    .section-header p {
+      font-family: var(--font-hand);
+      font-size: 1.4rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 40px 24px;
+      border: 1.5px dashed rgba(96, 70, 56, 0.28);
+      border-radius: 10px;
+      background: rgba(255, 253, 248, 0.65);
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ==================== 1. TRANG BÌA ==================== */
+    #cover-section {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding-top: 64px;
+      perspective: 1600px;
+    }
+
+    #cover-section.active { display: flex; }
+
+    .book-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-sprig {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .sprig-tl { top: -42px; left: -58px; transform: rotate(-18deg); }
+    .sprig-br { bottom: -38px; right: -56px; transform: rotate(160deg); }
+
+    .book-cover {
+      width: min(360px, 86vw);
+      height: min(500px, 68vh);
+      background: linear-gradient(145deg, var(--cover-leather), var(--cover-dark));
+      border-radius: 8px 18px 18px 8px;
+      position: relative;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      cursor: pointer;
+      box-shadow:
+        inset 14px 0 24px rgba(0, 0, 0, 0.28),
+        inset -2px 0 6px rgba(255, 255, 255, 0.08),
+        14px 20px 38px rgba(67, 44, 32, 0.36);
+      border-left: 10px solid #352117;
+      transform-origin: left center;
+      transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.55s ease;
+    }
+
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(229, 207, 168, 0.42);
+      border-radius: 4px 12px 12px 4px;
+      pointer-events: none;
+    }
+
+    .book-cover:hover { transform: translateY(-6px) rotateY(-8deg); }
+    .book-cover.opening { transform: rotateY(-120deg) scale(0.96); opacity: 0; }
+
+    .cover-meta {
+      font-family: var(--font-title);
+      color: rgba(229, 207, 168, 0.82);
+      font-size: 0.84rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-family: var(--font-title);
+      color: var(--gold-foil);
+      font-size: clamp(1.85rem, 4vw, 2.35rem);
+      line-height: 1.25;
+      font-weight: 600;
+    }
+
+    .cover-sub {
+      font-family: var(--font-hand);
+      color: rgba(255, 253, 248, 0.9);
+      font-size: 1.28rem;
+      margin-top: 14px;
+      line-height: 1.4;
+    }
+
+    .cover-hint {
+      font-size: 0.82rem;
+      color: rgba(229, 207, 168, 0.8);
+      letter-spacing: 0.08em;
+    }
+
+    /* ==================== 2. QUYỂN NHẬT KÝ MỞ ĐÔI (2 TRANG THẬT) ==================== */
+    .diary-toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .open-book {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: #4E3426;
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 22px 48px rgba(67, 44, 32, 0.34);
+      position: relative;
+      perspective: 2000px;
+    }
+
+    .book-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper-ivory);
+      border-radius: 6px;
+      min-height: 540px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+
+    .book-spread.flipping {
+      opacity: 0.25;
+      transform: scale(0.985) rotateY(-6deg);
+    }
+
+    /* Gáy sách ở giữa */
+    .book-spread::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to right,
+        rgba(96, 70, 56, 0.14),
+        rgba(96, 70, 56, 0.04) 40%,
+        rgba(96, 70, 56, 0.18) 50%,
+        rgba(96, 70, 56, 0.04) 60%,
+        rgba(96, 70, 56, 0.12)
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .leaf {
+      padding: 28px 30px 44px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 540px;
+    }
+
+    .leaf-left {
+      background: linear-gradient(to left, #F4ECE0 0%, var(--paper-ivory) 14%);
+      border-right: 1px solid rgba(96, 70, 56, 0.12);
+    }
+
+    .leaf-right {
+      background: linear-gradient(to right, #F4ECE0 0%, var(--paper-ivory) 14%);
+    }
+
+    .leaf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(96, 70, 56, 0.24);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .leaf-date {
+      font-size: 0.78rem;
+      color: var(--dried-green);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .leaf-title {
+      font-family: var(--font-title);
+      font-size: 1.55rem;
+      color: var(--ink-brown);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .leaf-body {
+      flex: 1;
+      white-space: pre-line;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--ink-brown);
+      margin-bottom: 14px;
+    }
+
+    .leaf-image-wrap img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px solid rgba(96, 70, 56, 0.16);
+      background: #F9F4E9;
+      padding: 6px;
+      cursor: zoom-in;
+      margin-bottom: 12px;
+    }
+
+    .leaf-drawing-wrap img {
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px dashed rgba(96, 70, 56, 0.26);
+      background: rgba(255, 253, 248, 0.8);
+      margin-bottom: 12px;
+    }
+
+    .sticky-note {
+      background: #F8EED8;
+      border-left: 3px solid var(--dusty-pink);
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-family: var(--font-note);
+      font-size: 1.05rem;
+      color: #564033;
+      box-shadow: 2px 4px 10px rgba(96, 70, 56, 0.12);
+      transform: rotate(-0.8deg);
+      position: relative;
+    }
+
+    .leaf-footer {
+      position: absolute;
+      bottom: 14px;
+      left: 28px;
+      right: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .book-nav-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    /* ==================== 3. GÓC KỶ VẬT ==================== */
+    .scrapbook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 26px;
+    }
+
+    .keepsake-card {
+      background: var(--paper-ivory);
+      padding: 16px 14px 18px;
+      border-radius: 4px;
+      box-shadow: 0 10px 24px var(--paper-shadow);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.28s ease;
+      text-align: center;
+    }
+
+    .keepsake-card:nth-child(odd) { transform: rotate(-1.6deg); }
+    .keepsake-card:nth-child(even) { transform: rotate(1.4deg); }
+    .keepsake-card:hover { transform: rotate(0deg) translateY(-5px); z-index: 2; }
+
+    .tape-strip {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 64px;
+      height: 20px;
+      background: rgba(217, 184, 176, 0.62);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .keepsake-photo {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 6px solid #FFFDF8;
+      box-shadow: 0 2px 8px rgba(96, 70, 56, 0.14);
+      margin-bottom: 10px;
+      background: var(--bg-cream);
+    }
+
+    .keepsake-title {
+      font-family: var(--font-title);
+      font-size: 1.28rem;
+      font-weight: 600;
+    }
+
+    .keepsake-date {
+      font-size: 0.78rem;
+      color: var(--dried-green);
+      margin-top: 2px;
+    }
+
+    /* ==================== 4. HỘP THƯ TƯƠNG TÁC ==================== */
+    .mailbox-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .letter-box-wrapper {
+      width: min(360px, 90vw);
+      cursor: pointer;
+      position: relative;
+      perspective: 900px;
+      user-select: none;
+    }
+
+    .letter-box-body {
+      background: linear-gradient(160deg, #B9977B, #8E6E54);
+      border-radius: 8px 8px 14px 14px;
+      height: 170px;
+      position: relative;
+      box-shadow: 0 18px 34px rgba(67, 44, 32, 0.28);
+      border: 2px solid #72543D;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFDF8;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .letter-box-lid {
+      position: absolute;
+      top: 0;
+      left: -4px;
+      right: -4px;
+      height: 62px;
+      background: linear-gradient(180deg, #CBB096, #A8876C);
+      border: 2px solid #72543D;
+      border-radius: 8px 8px 4px 4px;
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .letter-box-wrapper.open .letter-box-lid {
+      transform: rotateX(135deg);
+    }
+
+    .box-clasp {
+      width: 34px;
+      height: 18px;
+      border-radius: 4px;
+      background: #E5CFA8;
+      border: 1px solid #72543D;
+    }
+
+    .envelopes-tray {
+      display: none;
+      width: 100%;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 22px;
+      margin-top: 10px;
+      animation: fadePaper 0.45s ease;
+    }
+
+    .envelopes-tray.open {
+      display: grid;
+    }
+
+    .envelope {
+      background: #EEDFC9;
+      border: 1px solid rgba(96, 70, 56, 0.24);
+      border-radius: 6px;
+      padding: 26px 18px 20px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 10px 22px var(--paper-shadow);
+      transition: transform 0.28s ease;
+      text-align: center;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: linear-gradient(180deg, #E2CFAF, #EEDFC9);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .envelope:hover { transform: translateY(-5px); }
+
+    .wax-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #9E4B43;
+      color: #F7ECE3;
+      font-family: var(--font-title);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px auto 10px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .env-status {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.8);
+      border: 1px solid rgba(96, 70, 56, 0.18);
+      color: var(--ink-soft);
+    }
+
+    /* ==================== 5. LỜI GỬI LẠI & TRANG KẾT ==================== */
+    .letter-sheet {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--paper-ivory);
+      padding: 44px 34px;
+      border-radius: 6px;
+      box-shadow: 0 12px 32px var(--paper-shadow);
+      position: relative;
+      text-align: center;
+    }
+
+    .letter-sheet .hand-body {
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      line-height: 1.8;
+      white-space: pre-line;
+      margin-top: 12px;
+    }
+
+    .ending-page {
+      max-width: 600px;
+      margin: 6vh auto 0;
+      background: var(--paper-ivory);
+      padding: 80px 30px;
+      border-radius: 6px;
+      box-shadow: 0 10px 28px var(--paper-shadow);
+      text-align: center;
+    }
+
+    /* ==================== MODAL / ADMIN STUDIO ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(67, 44, 32, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 220;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-paper {
+      background: var(--paper-ivory);
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px 26px;
+      border-radius: 10px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      border: none;
+      background: transparent;
+      font-size: 1.6rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .field {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid rgba(96, 70, 56, 0.28);
+      border-radius: 6px;
+      background: #FFFDF8;
+      color: var(--ink-brown);
+      font-size: 0.92rem;
+    }
+
+    textarea.field { min-height: 110px; resize: vertical; }
+
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 12px 0 14px;
+      border-bottom: 1px solid rgba(96, 70, 56, 0.16);
+      padding-bottom: 10px;
+    }
+
+    .draw-box {
+      border: 1px dashed rgba(96, 70, 56, 0.4);
+      border-radius: 8px;
+      background: #FFFDF8;
+      padding: 10px;
+    }
+
+    #drawCanvas {
+      width: 100%;
+      height: 180px;
+      background: #FFFDF8;
+      border: 1px solid rgba(96, 70, 56, 0.15);
+      border-radius: 4px;
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      background: var(--ink-brown);
+      color: var(--paper-ivory);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 780px) {
+      .book-spread { grid-template-columns: 1fr; }
+      .book-spread::after { display: none; }
+      .leaf-left { border-right: none; border-bottom: 2px dashed rgba(96, 70, 56, 0.2); }
+      .leaf { min-height: 360px; padding: 22px 18px 42px; }
+      .form-row { grid-template-columns: 1fr; }
+      .track-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">Đã lưu</div>
+
+  <!-- THANH ĐIỀU KHIỂN -->
+  <div class="top-bar">
+    <span class="track-badge">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      Hẹn gặp lại em ngày tháng của sau này
+    </span>
+    <button class="pill-btn" id="btn-sound" onclick="togglePageSound()">
+      <svg class="ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+      <span id="soundLabel">Tiếng lật: Bật</span>
+    </button>
+    <button class="pill-btn" id="btn-music" onclick="toggleMusic()">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span id="musicLabel">Nhạc nền: Tắt</span>
+    </button>
+    <button class="pill-btn primary" onclick="openAdminGate()">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Viết &amp; Quản trị
+    </button>
+  </div>
+
+  <!-- NGUỒN NHẠC TỪ VIDEO (11,9 MB) -->
+  <video id="bgVideoAudio" src="audio/videoplayback.mp4" loop preload="metadata" playsinline style="display:none;"></video>
+
+  <!-- 1. TRANG BÌA -->
+  <section id="cover-section" class="section active">
+    <div class="book-stage">
+      <!-- Hoa lá SVG vintage -->
+      <svg class="svg-sprig sprig-tl" viewBox="0 0 120 120" fill="none">
+        <path d="M18 102C42 74 62 46 98 18" stroke="#A5A58B" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="44" cy="64" rx="14" ry="7" transform="rotate(-38 44 64)" fill="#A5A58B" opacity="0.65"/>
+        <ellipse cx="64" cy="52" rx="13" ry="6" transform="rotate(24 64 52)" fill="#D9B8B0" opacity="0.8"/>
+        <ellipse cx="78" cy="34" rx="12" ry="6" transform="rotate(-28 78 34)" fill="#A5A58B" opacity="0.7"/>
+      </svg>
+      <svg class="svg-sprig sprig-br" viewBox="0 0 120 120" fill="none">
+        <path d="M18 102C42 74 62 46 98 18" stroke="#A5A58B" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="46" cy="66" rx="14" ry="7" transform="rotate(-30 46 66)" fill="#D9B8B0" opacity="0.75"/>
+        <ellipse cx="68" cy="48" rx="13" ry="6" transform="rotate(28 68 48)" fill="#A5A58B" opacity="0.65"/>
+      </svg>
+
+      <div class="book-cover" id="bookCover" onclick="openBook()">
+        <div class="cover-meta">Personal Diary · Est. 2026</div>
+        <div>
+          <h1 class="cover-title">Nhật kí những ngày thích em</h1>
+          <p class="cover-sub">“Có những điều chị chưa từng nói,<br>nên chị viết chúng vào đây.”</p>
+        </div>
+        <div class="cover-hint">Chạm vào cuốn sách để mở</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. QUYỂN NHẬT KÝ MỞ ĐÔI 2 TRANG -->
+  <section id="diary-section" class="section">
+    <div class="section-header">
+      <h2>Những trang nhật ký</h2>
+      <p>Mỗi lần mở sách là hai trang giấy đối diện nhau</p>
+    </div>
+
+    <div class="diary-toolbar">
+      <button class="pill-btn primary" onclick="openAdminTab('diary')">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Thêm trang nhật ký / ảnh / note / hình vẽ
+      </button>
+    </div>
+
+    <div class="open-book">
+      <div class="book-spread" id="bookSpread">
+        <div class="leaf leaf-left" id="leafLeft"></div>
+        <div class="leaf leaf-right" id="leafRight"></div>
+      </div>
+    </div>
+
+    <div class="book-nav-row">
+      <button class="pill-btn" onclick="turnSpread(-1)">← Lật trang trước</button>
+      <span id="spreadInfo" style="font-family:var(--font-title);font-size:1.05rem;color:var(--ink-soft);">Trang 1–2</span>
+      <button class="pill-btn" onclick="turnSpread(1)">Lật trang tiếp →</button>
+    </div>
+  </section>
+
+  <!-- 3. GÓC KỶ VẬT -->
+  <section id="keepsakes-section" class="section">
+    <div class="section-header">
+      <h2>Góc kỷ vật</h2>
+      <p>Tự tay cất giữ ảnh thật và những vật nhỏ có ý nghĩa</p>
+    </div>
+    <div style="text-align:center;margin-bottom:22px;">
+      <button class="pill-btn primary" onclick="openAdminTab('keepsake')">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Thêm kỷ vật &amp; ảnh thật
+      </button>
+    </div>
+    <div class="scrapbook-grid" id="keepsakesGrid"></div>
+  </section>
+
+  <!-- 4. HỘP THƯ TƯƠNG TÁC -->
+  <section id="letters-section" class="section">
+    <div class="section-header">
+      <h2>Những lá thư chưa kịp gửi</h2>
+      <p>Bấm vào chiếc hộp để mở nắp và xem các phong bì bên trong</p>
+    </div>
+
+    <div class="mailbox-scene">
+      <div class="letter-box-wrapper" id="letterBox" onclick="toggleLetterBox()">
+        <div class="letter-box-lid"><div class="box-clasp"></div></div>
+        <div class="letter-box-body">
+          <div style="font-family:var(--font-title);font-size:1.55rem;letter-spacing:0.04em;">Hộp thư cũ</div>
+          <div id="boxCountLabel" style="font-size:0.84rem;opacity:0.9;margin-top:6px;">Chạm để mở hộp</div>
+        </div>
+      </div>
+
+      <button class="pill-btn primary" onclick="openAdminTab('letter')">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Thêm lá thư mới vào hộp
+      </button>
+
+      <div class="envelopes-tray" id="envelopesTray"></div>
+    </div>
+  </section>
+
+  <!-- 5. LỜI GỬI LẠI -->
+  <section id="note-section" class="section">
+    <div class="section-header">
+      <h2>Lời gửi lại</h2>
+    </div>
+    <div class="letter-sheet">
+      <div class="tape-strip"></div>
+      <div id="closingNoteView" class="hand-body"></div>
+      <div style="margin-top:26px;">
+        <button class="pill-btn" onclick="openAdminTab('closing')">Chỉnh sửa lời gửi lại</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TRANG KẾT -->
+  <section id="end-section" class="section">
+    <div class="ending-page">
+      <p id="endingTextView" style="font-family:var(--font-title);font-style:italic;font-size:1.35rem;color:var(--ink-soft);"></p>
+      <div style="margin-top:32px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="pill-btn" onclick="closeBook()">Khép cuốn nhật ký</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU ĐIỀU HƯỚNG -->
+  <nav class="mini-nav hidden" id="miniNav">
+    <button class="nav-btn active" data-target="diary-section" onclick="navigate('diary-section', this)">Nhật ký</button>
+    <button class="nav-btn" data-target="keepsakes-section" onclick="navigate('keepsakes-section', this)">Kỷ vật</button>
+    <button class="nav-btn" data-target="letters-section" onclick="navigate('letters-section', this)">Hộp thư</button>
+    <button class="nav-btn" data-target="note-section" onclick="navigate('note-section', this)">Lời gửi</button>
+    <button class="nav-btn" data-target="end-section" onclick="navigate('end-section', this)">Trang kết</button>
+  </nav>
+
+  <!-- MODAL ĐỌC CHI TIẾT -->
+  <div class="modal-backdrop" id="viewModal" onclick="if(event.target.id==='viewModal') closeViewModal()">
+    <div class="modal-paper">
+      <button class="modal-close" onclick="closeViewModal()">×</button>
+      <h3 id="vmTitle" style="font-family:var(--font-title);font-size:1.8rem;"></h3>
+      <div id="vmMeta" style="font-size:0.82rem;color:var(--dried-green);margin:4px 0 16px;"></div>
+      <div id="vmContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KHÓA MẬT KHẨU (2206) -->
+  <div class="modal-backdrop" id="pinModal" onclick="if(event.target.id==='pinModal') closePinModal()">
+    <div class="modal-paper" style="max-width:360px;text-align:center;">
+      <button class="modal-close" onclick="closePinModal()">×</button>
+      <h3 style="font-family:var(--font-title);font-size:1.65rem;margin-bottom:6px;">Mở góc viết riêng</h3>
+      <p style="font-size:0.86rem;color:var(--ink-soft);margin-bottom:16px;">Nhập mật khẩu của chủ cuốn nhật ký</p>
+      <input type="password" id="pinInput" class="field" placeholder="Nhập mật khẩu" style="text-align:center;letter-spacing:0.2em;" onkeydown="if(event.key==='Enter') verifyPin()" />
+      <div id="pinError" style="font-size:0.8rem;color:#9E4B43;margin-top:8px;min-height:18px;"></div>
+      <button class="pill-btn primary" style="margin-top:10px;width:100%;justify-content:center;" onclick="verifyPin()">Mở khóa</button>
+    </div>
+  </div>
+
+  <!-- MODAL QUẢN TRỊ & VIẾT NHẬT KÝ -->
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target.id==='adminModal') closeAdminModal()">
+    <div class="modal-paper" style="max-width:740px;">
+      <button class="modal-close" onclick="closeAdminModal()">×</button>
+      <h3 style="font-family:var(--font-title);font-size:1.8rem;">Góc viết &amp; Cập nhật</h3>
+
+      <div class="admin-tabs">
+        <button class="pill-btn active" data-atab="diary" onclick="switchAdminTab('diary')">Thêm trang nhật ký</button>
+        <button class="pill-btn" data-atab="keepsake" onclick="switchAdminTab('keepsake')">Thêm kỷ vật</button>
+        <button class="pill-btn" data-atab="letter" onclick="switchAdminTab('letter')">Thêm lá thư</button>
+        <button class="pill-btn" data-atab="closing" onclick="switchAdminTab('closing')">Lời gửi lại &amp; Kết</button>
+        <button class="pill-btn" data-atab="backup" onclick="switchAdminTab('backup')">Sao lưu</button>
+      </div>
+
+      <!-- TAB: NHẬT KÝ -->
+      <div id="tab-diary" class="admin-pane">
+        <div class="form-grid">
+          <div class="form-row">
+            <div>
+              <label class="field-label">Ngày viết</label>
+              <input type="date" id="dDate" class="field" />
+            </div>
+            <div>
+              <label class="field-label">Kiểu chữ cho trang này</label>
+              <select id="dFont" class="field">
+                <option value="'Lora', Georgia, serif">Lora (dễ đọc, cổ điển)</option>
+                <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond (thanh lịch)</option>
+                <option value="'Dancing Script', cursive">Dancing Script (viết tay mềm)</option>
+                <option value="'Patrick Hand', cursive">Patrick Hand (chữ vở học trò)</option>
+                <option value="'Courier Prime', monospace">Courier Prime (máy đánh chữ)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Tiêu đề trang</label>
+            <input type="text" id="dTitle" class="field" placeholder="Bạn tự đặt tiêu đề..." />
+          </div>
+          <div>
+            <label class="field-label">Nội dung tự viết</label>
+            <textarea id="dBody" class="field" placeholder="Viết những điều bạn muốn lưu lại..."></textarea>
+          </div>
+          <div class="form-row">
+            <div>
+              <label class="field-label">Tải ảnh trang viết tay / ảnh đính kèm</label>
+              <input type="file" id="dImage" accept="image/*" class="field" />
+            </div>
+            <div>
+              <label class="field-label">Giấy note nhỏ dán lên trang (không bắt buộc)</label>
+              <input type="text" id="dNote" class="field" placeholder="Một dòng ghi chú ngắn..." />
+            </div>
+          </div>
+          <div class="draw-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+              <label class="field-label" style="margin:0;">Vẽ trực tiếp lên trang (không bắt buộc)</label>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input type="color" id="drawColor" value="#604638" title="Màu mực" />
+                <button class="pill-btn" type="button" onclick="clearCanvas()">Xóa nét vẽ</button>
+              </div>
+            </div>
+            <canvas id="drawCanvas" width="600" height="180"></canvas>
+          </div>
+          <button class="pill-btn primary" style="justify-content:center;" onclick="saveDiaryPage()">Lưu &amp; thêm trang vào quyển sổ</button>
+        </div>
+      </div>
+
+      <!-- TAB: KỶ VẬT -->
+      <div id="tab-keepsake" class="admin-pane" style="display:none;">
+        <div class="form-grid">
+          <div class="form-row">
+            <div>
+              <label class="field-label">Tên kỷ vật</label>
+              <input type="text" id="kTitle" class="field" placeholder="Ví dụ: Chiếc khuy áo thứ hai..." />
+            </div>
+            <div>
+              <label class="field-label">Ngày tháng</label>
+              <input type="text" id="kDate" class="field" placeholder="Ví dụ: 14/03/2026" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Tải ảnh thật của kỷ vật</label>
+            <input type="file" id="kImage" accept="image/*" class="field" />
+          </div>
+          <div>
+            <label class="field-label">Câu chuyện / ghi chú về kỷ vật</label>
+            <textarea id="kStory" class="field" placeholder="Tự viết câu chuyện của bạn..."></textarea>
+          </div>
+          <button class="pill-btn primary" style="justify-content:center;" onclick="saveKeepsake()">Lưu kỷ vật</button>
+        </div>
+      </div>
+
+      <!-- TAB: LÁ THƯ -->
+      <div id="tab-letter" class="admin-pane" style="display:none;">
+        <div class="form-grid">
+          <div class="form-row">
+            <div>
+              <label class="field-label">Tiêu đề lá thư</label>
+              <input type="text" id="lTitle" class="field" placeholder="Bạn tự đặt tiêu đề..." />
+            </div>
+            <div>
+              <label class="field-label">Ngày viết</label>
+              <input type="date" id="lDate" class="field" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label class="field-label">Trạng thái thư</label>
+              <select id="lStatus" class="field">
+                <option value="Chưa gửi">Chưa gửi</option>
+                <option value="Đã gửi">Đã gửi</option>
+                <option value="Chỉ viết cho riêng mình">Chỉ viết cho riêng mình</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Ảnh thư viết tay (không bắt buộc)</label>
+              <input type="file" id="lImage" accept="image/*" class="field" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Nội dung lá thư</label>
+            <textarea id="lBody" class="field" placeholder="Viết lá thư bạn muốn cất trong hộp..."></textarea>
+          </div>
+          <button class="pill-btn primary" style="justify-content:center;" onclick="saveLetter()">Cất thư vào hộp</button>
+        </div>
+      </div>
+
+      <!-- TAB: LỜI GỬI LẠI & KẾT -->
+      <div id="tab-closing" class="admin-pane" style="display:none;">
+        <div class="form-grid">
+          <div>
+            <label class="field-label">Lời gửi lại</label>
+            <textarea id="cNote" class="field" placeholder="Tự viết lời nhắn bạn muốn gửi lại..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">Dòng chữ ở Trang kết</label>
+            <input type="text" id="cEnd" class="field" placeholder="Tự viết câu kết cho cuốn sổ..." />
+          </div>
+          <button class="pill-btn primary" style="justify-content:center;" onclick="saveClosing()">Lưu thay đổi</button>
+        </div>
+      </div>
+
+      <!-- TAB: SAO LƯU -->
+      <div id="tab-backup" class="admin-pane" style="display:none;">
+        <p style="font-size:0.9rem;color:var(--ink-soft);margin-bottom:14px;">
+          Xuất toàn bộ nhật ký, kỷ vật, thư và hình vẽ thành 1 file `.json` để lưu trữ an toàn trên máy hoặc nhập lại khi đổi thiết bị.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="pill-btn primary" onclick="exportBackup()">Xuất sao lưu (.json)</button>
+          <label class="pill-btn" style="cursor:pointer;">
+            Nhập file sao lưu (.json)
+            <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "2206";
+    const STORAGE_KEY = "nhat_ki_thich_em_v2";
+
+    /* 100% TRỐNG ĐỂ NGƯỜI VIẾT TỰ CẬP NHẬT — KHÔNG TỰ BỊA NỘI DUNG */
+    const defaultData = {
+      pages: [],
+      keepsakes: [],
+      letters: [],
+      closingNote: "",
+      endingText: ""
+    };
+
+    let store = loadData();
+    let spreadIndex = 0; // Mỗi spread = 2 trang (0 -> trang 1&2)
+    let isUnlocked = false;
+    let pendingTab = "diary";
+    let pageSoundOn = true;
+    let musicOn = false;
+    let audioCtx = null;
+    let musicTimer = null;
+    const bgAudio = document.getElementById("bgVideoAudio");
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(defaultData), ...parsed };
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function persistData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    /* ==================== AUDIO ==================== */
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playPageFlip() {
+      if (!pageSoundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        const size = ctx.sampleRate * 0.13;
+        const buf = ctx.createBuffer(1, size, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < size; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.sin((i / size) * Math.PI);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1350;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+      } catch {}
+    }
+
+    function togglePageSound() {
+      pageSoundOn = !pageSoundOn;
+      document.getElementById("soundLabel").textContent = pageSoundOn ? "Tiếng lật: Bật" : "Tiếng lật: Tắt";
+      document.getElementById("btn-sound").classList.toggle("active", !pageSoundOn);
+    }
+
+    function startFallbackPiano() {
+      clearInterval(musicTimer);
+      const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 349.23];
+      let i = 0;
+      const play = (f) => {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = f;
+        g.gain.setValueAtTime(0.001, ctx.currentTime);
+        g.gain.linearRampToValueAtTime(0.035, ctx.currentTime + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 2.3);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 2.4);
+      };
+      play(notes[i++]);
+      musicTimer = setInterval(() => play(notes[i++ % notes.length]), 2100);
+    }
+
+    function toggleMusic() {
+      musicOn = !musicOn;
+      document.getElementById("musicLabel").textContent = musicOn ? "Nhạc nền: Bật" : "Nhạc nền: Tắt";
+      document.getElementById("btn-music").classList.toggle("active", musicOn);
+      if (musicOn) {
+        bgAudio.volume = 0.45;
+        bgAudio.play().catch(startFallbackPiano);
+      } else {
+        bgAudio.pause();
+        clearInterval(musicTimer);
+      }
+    }
+
+    bgAudio.addEventListener("error", () => { if (musicOn) startFallbackPiano(); });
+
+    /* ==================== NAVIGATION ==================== */
+    function openBook() {
+      playPageFlip();
+      document.getElementById("bookCover").classList.add("opening");
+      setTimeout(() => {
+        document.getElementById("cover-section").classList.remove("active");
+        document.getElementById("diary-section").classList.add("active");
+        document.getElementById("miniNav").classList.remove("hidden");
+        renderAll();
+      }, 600);
+    }
+
+    function closeBook() {
+      playPageFlip();
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("miniNav").classList.add("hidden");
+      document.getElementById("bookCover").classList.remove("opening");
+      document.getElementById("cover-section").classList.add("active");
+    }
+
+    function navigate(id, btn) {
+      playPageFlip();
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ==================== RENDER 2-PAGE SPREAD ==================== */
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderLeaf(page, num) {
+      if (!page) {
+        return `
+          <div style="margin:auto;text-align:center;color:var(--ink-soft);opacity:0.75;">
+            <p style="font-family:var(--font-hand);font-size:1.35rem;">Trang giấy còn trống...</p>
+            <button class="pill-btn" style="margin-top:12px;" onclick="openAdminTab('diary')">Viết vào trang này</button>
+          </div>
+          <div class="leaf-footer"><span></span><span>Trang ${num}</span></div>
+        `;
+      }
+      return `
+        <div class="leaf-header">
+          <div>
+            <div class="leaf-date">${escapeHtml(page.date || "")}</div>
+            <h3 class="leaf-title">${escapeHtml(page.title || "Trang nhật ký")}</h3>
+          </div>
+          <button class="pill-btn danger" style="padding:4px 9px;font-size:0.72rem;" onclick="deleteDiaryPage(${num - 1})">Xóa</button>
+        </div>
+        ${page.image ? `<div class="leaf-image-wrap"><img src="${page.image}" alt="Ảnh trang viết tay" onclick="window.open(this.src,'_blank')" /></div>` : ""}
+        ${page.body ? `<div class="leaf-body" style="font-family:${page.font || 'var(--font-body)'}">${escapeHtml(page.body)}</div>` : ""}
+        ${page.drawing ? `<div class="leaf-drawing-wrap"><img src="${page.drawing}" alt="Hình vẽ tay" /></div>` : ""}
+        ${page.note ? `<div class="sticky-note">${escapeHtml(page.note)}</div>` : ""}
+        <div class="leaf-footer"><span></span><span>Trang ${num}</span></div>
+      `;
+    }
+
+    function renderSpread() {
+      const leftIdx = spreadIndex * 2;
+      const rightIdx = leftIdx + 1;
+      document.getElementById("leafLeft").innerHTML = renderLeaf(store.pages[leftIdx], leftIdx + 1);
+      document.getElementById("leafRight").innerHTML = renderLeaf(store.pages[rightIdx], rightIdx + 1);
+      document.getElementById("spreadInfo").textContent = `Trang ${leftIdx + 1} – ${rightIdx + 1}`;
+    }
+
+    function turnSpread(dir) {
+      const next = spreadIndex + dir;
+      if (next < 0) return;
+      const maxSpread = Math.max(0, Math.ceil((store.pages.length + 1) / 2) - 1);
+      if (next > maxSpread) return;
+      playPageFlip();
+      const el = document.getElementById("bookSpread");
+      el.classList.add("flipping");
+      setTimeout(() => {
+        spreadIndex = next;
+        renderSpread();
+        el.classList.remove("flipping");
+      }, 240);
+    }
+
+    function deleteDiaryPage(index) {
+      if (!isUnlocked) { openAdminGate("diary"); return; }
+      if (!confirm("Xóa trang nhật ký này?")) return;
+      store.pages.splice(index, 1);
+      persistData();
+      renderSpread();
+      showToast("Đã xóa trang");
+    }
+
+    /* ==================== RENDER KEEPSAKES ==================== */
+    function renderKeepsakes() {
+      const grid = document.getElementById("keepsakesGrid");
+      if (!store.keepsakes.length) {
+        grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">Chưa có kỷ vật nào. Bấm <strong>Thêm kỷ vật &amp; ảnh thật</strong> để tự thêm.</div>`;
+        return;
+      }
+      grid.innerHTML = store.keepsakes.map((k, i) => `
+        <div class="keepsake-card" onclick="openKeepsakeModal(${i})">
+          <div class="tape-strip"></div>
+          ${k.image ? `<img src="${k.image}" class="keepsake-photo" alt="${escapeHtml(k.title)}" />` : `<div class="keepsake-photo" style="display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:0.82rem;">Chưa có ảnh</div>`}
+          <div class="keepsake-title">${escapeHtml(k.title)}</div>
+          <div class="keepsake-date">${escapeHtml(k.date || "")}</div>
+        </div>
+      `).join("");
+    }
+
+    function openKeepsakeModal(i) {
+      const k = store.keepsakes[i];
+      document.getElementById("vmTitle").textContent = k.title;
+      document.getElementById("vmMeta").textContent = k.date || "";
+      document.getElementById("vmContent").innerHTML = `
+        ${k.image ? `<img src="${k.image}" style="width:100%;max-height:320px;object-fit:contain;border-radius:4px;margin-bottom:14px;" />` : ""}
+        <div style="white-space:pre-line;line-height:1.8;">${escapeHtml(k.story || "")}</div>
+        <div style="margin-top:18px;text-align:right;">
+          <button class="pill-btn danger" onclick="deleteKeepsake(${i})">Xóa kỷ vật</button>
+        </div>
+      `;
+      document.getElementById("viewModal").classList.add("open");
+    }
+
+    function deleteKeepsake(i) {
+      if (!isUnlocked) { closeViewModal(); openAdminGate("keepsake"); return; }
+      if (!confirm("Xóa kỷ vật này?")) return;
+      store.keepsakes.splice(i, 1);
+      persistData();
+      closeViewModal();
+      renderKeepsakes();
+      showToast("Đã xóa kỷ vật");
+    }
+
+    /* ==================== RENDER LETTER BOX ==================== */
+    function toggleLetterBox() {
+      playPageFlip();
+      document.getElementById("letterBox").classList.toggle("open");
+      document.getElementById("envelopesTray").classList.toggle("open");
+    }
+
+    function renderLetters() {
+      const count = store.letters.length;
+      document.getElementById("boxCountLabel").textContent = count
+        ? `Bên trong có ${count} lá thư — chạm để mở / đóng`
+        : "Hộp đang trống — chạm để mở hoặc thêm thư mới";
+
+      const tray = document.getElementById("envelopesTray");
+      if (!count) {
+        tray.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">Chưa có lá thư nào trong hộp.</div>`;
+        return;
+      }
+      tray.innerHTML = store.letters.map((l, i) => `
+        <div class="envelope" onclick="openLetterModal(${i})">
+          <div class="wax-seal">${i + 1}</div>
+          <div style="font-family:var(--font-title);font-size:1.35rem;color:var(--ink-brown);">${escapeHtml(l.title)}</div>
+          <div style="font-size:0.78rem;color:var(--ink-soft);margin-top:4px;">${escapeHtml(l.date || "")}</div>
+          <span class="env-status">${escapeHtml(l.status)}</span>
+        </div>
+      `).join("");
+    }
+
+    function openLetterModal(i) {
+      playPageFlip();
+      const l = store.letters[i];
+      document.getElementById("vmTitle").textContent = l.title;
+      document.getElementById("vmMeta").textContent = `${l.date || ""} · ${l.status}`;
+      document.getElementById("vmContent").innerHTML = `
+        ${l.image ? `<img src="${l.image}" style="width:100%;max-height:320px;object-fit:contain;border-radius:4px;margin-bottom:14px;" />` : ""}
+        <div style="white-space:pre-line;line-height:1.85;font-size:1.02rem;">${escapeHtml(l.body || "")}</div>
+        <div style="margin-top:18px;text-align:right;">
+          <button class="pill-btn danger" onclick="deleteLetter(${i})">Xóa lá thư</button>
+        </div>
+      `;
+      document.getElementById("viewModal").classList.add("open");
+    }
+
+    function deleteLetter(i) {
+      if (!isUnlocked) { closeViewModal(); openAdminGate("letter"); return; }
+      if (!confirm("Xóa lá thư này?")) return;
+      store.letters.splice(i, 1);
+      persistData();
+      closeViewModal();
+      renderLetters();
+      showToast("Đã xóa lá thư");
+    }
+
+    /* ==================== CLOSING & ENDING ==================== */
+    function renderClosing() {
+      document.getElementById("closingNoteView").textContent = store.closingNote || "Chưa có lời gửi lại. Bạn có thể tự viết trong góc quản trị.";
+      document.getElementById("endingTextView").textContent = store.endingText || "Trang cuối đang chờ câu kết của riêng bạn.";
+    }
+
+    function closeViewModal() {
+      document.getElementById("viewModal").classList.remove("open");
+    }
+
+    function renderAll() {
+      renderSpread();
+      renderKeepsakes();
+      renderLetters();
+      renderClosing();
+    }
+
+    /* ==================== ADMIN GATE (2206) ==================== */
+    function openAdminGate(tab = "diary") {
+      pendingTab = tab;
+      if (isUnlocked) {
+        openAdminModal(tab);
+      } else {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinError").textContent = "";
+        document.getElementById("pinModal").classList.add("open");
+        setTimeout(() => document.getElementById("pinInput").focus(), 100);
+      }
+    }
+
+    function openAdminTab(tab) {
+      openAdminGate(tab);
+    }
+
+    function closePinModal() {
+      document.getElementById("pinModal").classList.remove("open");
+    }
+
+    function verifyPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        isUnlocked = true;
+        closePinModal();
+        openAdminModal(pendingTab);
+      } else {
+        document.getElementById("pinError").textContent = "Mật khẩu chưa đúng.";
+      }
+    }
+
+    function openAdminModal(tab) {
+      document.getElementById("cNote").value = store.closingNote;
+      document.getElementById("cEnd").value = store.endingText;
+      document.getElementById("adminModal").classList.add("open");
+      switchAdminTab(tab);
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll(".admin-pane").forEach(p => p.style.display = "none");
+      document.getElementById("tab-" + tab).style.display = "block";
+      document.querySelectorAll("[data-atab]").forEach(b => b.classList.toggle("active", b.dataset.atab === tab));
+    }
+
+    /* ==================== IMAGE COMPRESS HELPER ==================== */
+    function readAndCompressImage(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1100;
+            const scale = Math.min(1, maxW / img.width);
+            const c = document.createElement("canvas");
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ==================== DRAWING CANVAS ==================== */
+    const canvas = document.getElementById("drawCanvas");
+    const ctx2d = canvas.getContext("2d");
+    let drawing = false;
+    let hasDrawing = false;
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      hasDrawing = true;
+      const p = getCanvasPos(e);
+      ctx2d.beginPath();
+      ctx2d.moveTo(p.x, p.y);
+      ctx2d.strokeStyle = document.getElementById("drawColor").value;
+      ctx2d.lineWidth = 2.4;
+      ctx2d.lineCap = "round";
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getCanvasPos(e);
+      ctx2d.lineTo(p.x, p.y);
+      ctx2d.stroke();
+    }
+
+    function endDraw() { drawing = false; }
+
+    function clearCanvas() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      hasDrawing = false;
+    }
+
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", moveDraw, { passive: false });
+    window.addEventListener("touchend", endDraw);
+
+    /* ==================== SAVE HANDLERS ==================== */
+    async function saveDiaryPage() {
+      const date = document.getElementById("dDate").value;
+      const font = document.getElementById("dFont").value;
+      const title = document.getElementById("dTitle").value.trim();
+      const body = document.getElementById("dBody").value.trim();
+      const note = document.getElementById("dNote").value.trim();
+      const imgFile = document.getElementById("dImage").files[0];
+
+      if (!title && !body && !imgFile && !hasDrawing) {
+        showToast("Hãy nhập nội dung, tải ảnh hoặc vẽ ít nhất 1 mục");
+        return;
+      }
+
+      const image = await readAndCompressImage(imgFile);
+      const drawingData = hasDrawing ? canvas.toDataURL("image/png") : "";
+
+      store.pages.push({ date, font, title, body, note, image, drawing: drawingData });
+      persistData();
+      spreadIndex = Math.floor((store.pages.length - 1) / 2);
+
+      document.getElementById("dTitle").value = "";
+      document.getElementById("dBody").value = "";
+      document.getElementById("dNote").value = "";
+      document.getElementById("dImage").value = "";
+      clearCanvas();
+
+      closeAdminModal();
+      renderSpread();
+      showToast("Đã thêm trang nhật ký");
+    }
+
+    async function saveKeepsake() {
+      const title = document.getElementById("kTitle").value.trim();
+      const date = document.getElementById("kDate").value.trim();
+      const story = document.getElementById("kStory").value.trim();
+      const imgFile = document.getElementById("kImage").files[0];
+      if (!title && !imgFile) { showToast("Hãy nhập tên hoặc chọn ảnh kỷ vật"); return; }
+      const image = await readAndCompressImage(imgFile);
+      store.keepsakes.push({ title: title || "Kỷ vật", date, story, image });
+      persistData();
+      document.getElementById("kTitle").value = "";
+      document.getElementById("kDate").value = "";
+      document.getElementById("kStory").value = "";
+      document.getElementById("kImage").value = "";
+      closeAdminModal();
+      renderKeepsakes();
+      showToast("Đã thêm kỷ vật");
+    }
+
+    async function saveLetter() {
+      const title = document.getElementById("lTitle").value.trim();
+      const date = document.getElementById("lDate").value;
+      const status = document.getElementById("lStatus").value;
+      const body = document.getElementById("lBody").value.trim();
+      const imgFile = document.getElementById("lImage").files[0];
+      if (!title && !body && !imgFile) { showToast("Hãy nhập tiêu đề hoặc nội dung thư"); return; }
+      const image = await readAndCompressImage(imgFile);
+      store.letters.push({ title: title || "Lá thư chưa đặt tên", date, status, body, image });
+      persistData();
+      document.getElementById("lTitle").value = "";
+      document.getElementById("lBody").value = "";
+      document.getElementById("lImage").value = "";
+      closeAdminModal();
+      renderLetters();
+      showToast("Đã cất thư vào hộp");
+    }
+
+    function saveClosing() {
+      store.closingNote = document.getElementById("cNote").value;
+      store.endingText = document.getElementById("cEnd").value;
+      persistData();
+      closeAdminModal();
+      renderClosing();
+      showToast("Đã cập nhật lời gửi lại & trang kết");
+    }
+
+    /* ==================== BACKUP / RESTORE ==================== */
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "nhat-ki-sao-luu.json";
+      a.click();
+      showToast("Đã xuất file sao lưu");
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          store = { ...structuredClone(defaultData), ...parsed };
+          persistData();
+          spreadIndex = 0;
+          renderAll();
+          closeAdminModal();
+          showToast("Đã nhập sao lưu thành công");
+        } catch {
+          showToast("File sao lưu không hợp lệ");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
